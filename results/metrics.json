@@ -1,0 +1,218 @@
+{
+  "n_questions": 48,
+  "n_ood": 10,
+  "retrieval": {
+    "naive_tfidf": {
+      "hit@1": 0.688,
+      "hit@3": 0.917,
+      "hit@5": 0.938,
+      "mrr": 0.803,
+      "avg_latency_ms": 0.35,
+      "chunks": 414,
+      "misses_top5": [
+        "how does peterson's algorithm work",
+        "how is a logical address translated into a physical address in paging",
+        "what did the lecture say is a good time quantum"
+      ]
+    },
+    "tfidf_noheaders": {
+      "hit@1": 0.604,
+      "hit@3": 0.854,
+      "hit@5": 0.958,
+      "mrr": 0.746,
+      "avg_latency_ms": 0.52,
+      "chunks": 662,
+      "misses_top5": [
+        "how is a logical address translated into a physical address in paging",
+        "what did the lecture say is a good time quantum"
+      ]
+    },
+    "tfidf_clean": {
+      "hit@1": 0.75,
+      "hit@3": 0.917,
+      "hit@5": 0.979,
+      "mrr": 0.844,
+      "avg_latency_ms": 0.85,
+      "chunks": 662,
+      "misses_top5": [
+        "how is a logical address translated into a physical address in paging"
+      ]
+    },
+    "bm25_clean": {
+      "hit@1": 0.792,
+      "hit@3": 0.979,
+      "hit@5": 1.0,
+      "mrr": 0.883,
+      "avg_latency_ms": 0.25,
+      "chunks": 662,
+      "misses_top5": []
+    },
+    "hybrid_clean": {
+      "hit@1": 0.833,
+      "hit@3": 0.958,
+      "hit@5": 0.979,
+      "mrr": 0.894,
+      "avg_latency_ms": 1.55,
+      "chunks": 662,
+      "misses_top5": [
+        "how does peterson's algorithm work"
+      ]
+    }
+  },
+  "ood": {
+    "in_domain_scores": [
+      0.511,
+      0.309,
+      0.27,
+      0.159,
+      0.271,
+      0.175,
+      0.23,
+      0.24,
+      0.347,
+      0.233,
+      0.19,
+      0.313,
+      0.312,
+      0.425,
+      0.453,
+      0.37,
+      0.392,
+      0.346,
+      0.263,
+      0.428,
+      0.269,
+      0.22,
+      0.296,
+      0.456,
+      0.162,
+      0.347,
+      0.187,
+      0.222,
+      0.415,
+      0.318,
+      0.302,
+      0.511,
+      0.358,
+      0.251,
+      0.392,
+      0.213,
+      0.296,
+      0.189,
+      0.204,
+      0.261,
+      0.354,
+      0.297,
+      0.161,
+      0.191,
+      0.167,
+      0.257,
+      0.167,
+      0.207
+    ],
+    "ood_scores": [
+      0.085,
+      0.0,
+      0.0,
+      0.0,
+      0.158,
+      0.197,
+      0.214,
+      0.0,
+      0.152,
+      0.121
+    ],
+    "sweep": [
+      {
+        "threshold": 0.02,
+        "in_domain_accepted": 1.0,
+        "ood_rejected": 0.4
+      },
+      {
+        "threshold": 0.04,
+        "in_domain_accepted": 1.0,
+        "ood_rejected": 0.4
+      },
+      {
+        "threshold": 0.06,
+        "in_domain_accepted": 1.0,
+        "ood_rejected": 0.4
+      },
+      {
+        "threshold": 0.08,
+        "in_domain_accepted": 1.0,
+        "ood_rejected": 0.4
+      },
+      {
+        "threshold": 0.1,
+        "in_domain_accepted": 1.0,
+        "ood_rejected": 0.5
+      },
+      {
+        "threshold": 0.12,
+        "in_domain_accepted": 1.0,
+        "ood_rejected": 0.5
+      },
+      {
+        "threshold": 0.14,
+        "in_domain_accepted": 1.0,
+        "ood_rejected": 0.6
+      },
+      {
+        "threshold": 0.16,
+        "in_domain_accepted": 0.979,
+        "ood_rejected": 0.8
+      },
+      {
+        "threshold": 0.18,
+        "in_domain_accepted": 0.875,
+        "ood_rejected": 0.8
+      },
+      {
+        "threshold": 0.2,
+        "in_domain_accepted": 0.792,
+        "ood_rejected": 0.9
+      },
+      {
+        "threshold": 0.22,
+        "in_domain_accepted": 0.708,
+        "ood_rejected": 1.0
+      },
+      {
+        "threshold": 0.24,
+        "in_domain_accepted": 0.625,
+        "ood_rejected": 1.0
+      },
+      {
+        "threshold": 0.26,
+        "in_domain_accepted": 0.583,
+        "ood_rejected": 1.0
+      },
+      {
+        "threshold": 0.28,
+        "in_domain_accepted": 0.479,
+        "ood_rejected": 1.0
+      },
+      {
+        "threshold": 0.3,
+        "in_domain_accepted": 0.417,
+        "ood_rejected": 1.0
+      }
+    ],
+    "score_only_at_0.10": {
+      "threshold": 0.1,
+      "in_domain_accepted": 1.0,
+      "ood_rejected": 0.5
+    },
+    "score_plus_coverage": {
+      "in_domain_accepted": 1.0,
+      "ood_rejected": 0.9
+    }
+  },
+  "answers_offline": {
+    "keyword_coverage": 0.924,
+    "citation_rate": 1.0,
+    "n": 48
+  },
+  "answers_llm": null
+}

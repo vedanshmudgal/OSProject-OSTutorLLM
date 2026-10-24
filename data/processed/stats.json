@@ -1,0 +1,24 @@
+{
+  "documents": 21,
+  "raw_words": 48476,
+  "clean_words": 47796,
+  "headers_removed": 484,
+  "timestamps_removed": 8,
+  "fillers_removed": 16,
+  "sections": 799,
+  "chunks_before_dedup": 845,
+  "exact_duplicates": 30,
+  "near_duplicates": 8,
+  "short_chunks_dropped": 145,
+  "by_source_type": {
+    "faculty_notes": 566,
+    "lab_solutions": 5,
+    "lecture_transcripts": 2,
+    "linux_manuals": 5,
+    "previous_papers": 19,
+    "textbook_notes": 60,
+    "viva_questions": 5
+  },
+  "final_chunks": 662,
+  "avg_chunk_words": 59.2
+}

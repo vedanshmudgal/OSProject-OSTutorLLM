@@ -1,0 +1,8 @@
+[00:00:03] okay so um good morning everyone, uh, today we are going to continue with with scheduling.
+[00:00:15] so yeah, last class we saw FCFS, today um we'll look at round robin properly.
+[00:01:02] So in round robin, uh, every process gets a time quantum, okay, a fixed slice of CPU time. If the process does not finish within the quantum it is, um, preempted and it goes to the back of the ready queue.
+[00:01:40] Now, uh, the important exam point is, if the quantum is too large, round robin basically becomes FCFS. If the quantum is too small, uh, you spend most of the time doing context switches, so the overhead is very high. Okay? Very important for your CAT.
+[00:02:30] um so what is a good quantum, generally it should be larger than most CPU bursts, like about eighty percent of bursts should finish within one quantum.
+[00:03:10] okay now um let's talk about, uh, multilevel feedback queue. In MLFQ, uh, if a process uses its full quantum it gets pushed down to a lower priority queue, so CPU-bound jobs sink down and interactive jobs stay at the top.
+[00:03:55] and if a process is waiting too long in a low queue, we move it up, that is aging, that prevents starvation, okay so yeah.
+[00:04:20] [inaudible] ... okay any doubts? no? okay.

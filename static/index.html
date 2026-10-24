@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OSTutorLLM</title>
+<style>
+:root{--bg:#f4f1ea;--panel:#fffdf8;--ink:#1d2321;--muted:#68706c;--line:#ddd6c8;--accent:#1f6f5c;--accent-soft:#dcebe5;--warn:#b5532a;--user:#1d2321}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);height:100vh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:16px;padding:14px 22px;border-bottom:1px solid var(--line);background:var(--panel)}
+.logo{font-family:Georgia,serif;font-size:22px;font-weight:700;letter-spacing:-.3px}
+.logo span{color:var(--accent)}
+.sub{color:var(--muted);font-size:13px}
+.pill{margin-left:auto;font-size:12px;padding:5px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-weight:600}
+.pill.off{background:#f6e3d8;color:var(--warn)}
+main{flex:1;display:grid;grid-template-columns:1fr 380px;min-height:0}
+#chatwrap{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--line)}
+.controls{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:10px 22px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.controls label{display:flex;align-items:center;gap:6px}
+select,input[type=number]{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:#fff}
+input[type=number]{width:52px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;padding:6px 12px;border-radius:8px}
+button:hover{border-color:var(--accent)}
+#chat{flex:1;overflow-y:auto;padding:22px;display:flex;flex-direction:column;gap:14px}
+.msg{max-width:78%;padding:12px 15px;border-radius:12px;line-height:1.55;font-size:15px}
+.msg.user{align-self:flex-end;background:var(--user);color:#fff;border-bottom-right-radius:3px}
+.msg.bot{align-self:flex-start;background:var(--panel);border:1px solid var(--line);border-bottom-left-radius:3px}
+.msg.bot code{background:#efeae0;padding:1px 4px;border-radius:4px}
+.meta{font-size:11.5px;color:var(--muted);margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
+.cite{background:var(--accent-soft);color:var(--accent);border-radius:4px;padding:0 4px;font-size:12px;font-weight:600;cursor:pointer}
+.empty{margin:auto;text-align:center;color:var(--muted);max-width:460px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.chip{font-size:13px;border-radius:99px}
+form{display:flex;gap:10px;padding:14px 22px;border-top:1px solid var(--line);background:var(--panel)}
+#q{flex:1;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:10px}
+#send{background:var(--accent);color:#fff;border-color:var(--accent);padding:0 20px}
+aside{overflow-y:auto;padding:18px;background:var(--panel)}
+aside h3{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:4px 0 12px}
+.src{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:13px;background:#fff}
+.src.hl{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.src b{display:block;font-size:13px}
+.src .path{color:var(--muted);font-size:11.5px}
+.bar{height:5px;background:#eee8dc;border-radius:3px;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:3px}
+.src p{margin:6px 0 0;color:#3b423f;max-height:96px;overflow:hidden;line-height:1.45}
+.stat{display:grid;grid-template-columns:1fr auto;font-size:13px;padding:4px 0;border-bottom:1px solid #eee8dc}
+.viva{border:1px dashed var(--accent);border-radius:10px;padding:12px;font-size:14px;margin-bottom:14px}
+.viva .ans{display:none;margin-top:8px;color:var(--accent)}
+@media(max-width:860px){main{grid-template-columns:1fr}aside{border-top:1px solid var(--line);max-height:40vh}.msg{max-width:92%}}
+</style>
+</head>
+<body>
+<header>
+  <div><div class="logo">OS<span>Tutor</span>LLM</div><div class="sub">Operating Systems tutor · RAG over course notes</div></div>
+  <div id="status" class="pill">connecting…</div>
+</header>
+<main>
+  <section id="chatwrap">
+    <div class="controls">
+      <label><input type="checkbox" id="rag" checked> RAG (use course notes)</label>
+      <label>Retriever <select id="ret"><option value="hybrid">Hybrid (TF-IDF + BM25)</option><option value="tfidf">TF-IDF</option><option value="bm25">BM25</option></select></label>
+      <label>Top-k <input type="number" id="k" min="1" max="8" value="4"></label>
+      <button id="vivaBtn" type="button">Viva question</button>
+      <button id="reset" type="button">Reset chat</button>
+    </div>
+    <div id="chat">
+      <div class="empty" id="empty">
+        <p><strong>Ask anything from the OS syllabus.</strong><br>Answers are grounded in the indexed notes, and every source is shown on the right.</p>
+        <div class="chips">
+          <button class="chip">What is the convoy effect?</button>
+          <button class="chip">Explain Banker's algorithm</button>
+          <button class="chip">Why does FIFO suffer from Belady's anomaly?</button>
+          <button class="chip">Mutex vs semaphore</button>
+          <button class="chip">Who won the 2011 cricket world cup?</button>
+        </div>
+      </div>
+    </div>
+    <form id="f"><input id="q" placeholder="e.g. What happens during a page fault?" autocomplete="off"><button id="send">Ask</button></form>
+  </section>
+  <aside>
+    <div id="vivaBox"></div>
+    <h3>Retrieved context</h3>
+    <div id="sources"><p class="sub">Sources used for the latest answer appear here.</p></div>
+    <h3 style="margin-top:22px">Knowledge base</h3>
+    <div id="stats"></div>
+  </aside>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const session=Math.random().toString(36).slice(2);
+const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function md(t){
+  t=esc(t);
+  t=t.replace(/```([\s\S]*?)```/g,(m,c)=>"<pre><code>"+c+"</code></pre>");
+  t=t.replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+  t=t.replace(/^#{1,4} (.*)$/gm,"<b>$1</b>").replace(/^\s*[-*] (.*)$/gm,"• $1");
+  t=t.replace(/\[(S\d+)\]/g,'<span class="cite" data-s="$1">$1</span>');
+  return t.replace(/\n/g,"<br>");
+}
+function add(role,html){$("#empty")?.remove();const d=document.createElement("div");d.className="msg "+role;d.innerHTML=html;$("#chat").appendChild(d);$("#chat").scrollTop=1e9;return d}
+function showSources(src){
+  if(!src.length){$("#sources").innerHTML='<p class="sub">No course notes used (RAG off or question outside OS).</p>';return}
+  const max=Math.max(...src.map(s=>s.score),0.01);
+  $("#sources").innerHTML=src.map(s=>`<div class="src" id="src-${s.tag}"><b>[${s.tag}] ${esc(s.section)}</b><span class="path">${esc(s.topic)} · ${esc(s.source)} · score ${s.score}</span><div class="bar"><i style="width:${Math.max(4,100*s.score/max)}%"></i></div><p>${esc(s.text)}</p></div>`).join("");
+}
+async function ask(q){
+  add("user",esc(q));
+  const wait=add("bot",'<span class="sub">Thinking…</span>');
+  try{
+    const r=await fetch("/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:q,session_id:session,use_rag:$("#rag").checked,top_k:+$("#k").value,retriever:$("#ret").value})});
+    const j=await r.json();
+    if(!r.ok)throw new Error(j.detail||r.status);
+    wait.innerHTML=md(j.answer)+`<div class="meta">mode: ${j.mode} · ${j.in_domain?"in-domain":"out-of-domain"} · top score ${j.top_score} · retrieval ${j.latency_ms.retrieval} ms · total ${j.latency_ms.total} ms · memory ${j.history_turns} turn(s)</div>`;
+    showSources(j.sources);
+  }catch(e){wait.innerHTML='<span style="color:var(--warn)">Error: '+esc(String(e.message))+'</span>'}
+}
+$("#f").onsubmit=e=>{e.preventDefault();const q=$("#q").value.trim();if(q){$("#q").value="";ask(q)}};
+document.addEventListener("click",e=>{
+  if(e.target.classList.contains("chip"))ask(e.target.textContent);
+  if(e.target.classList.contains("cite")){document.querySelectorAll(".src").forEach(x=>x.classList.remove("hl"));const el=$("#src-"+e.target.dataset.s);if(el){el.classList.add("hl");el.scrollIntoView({behavior:"smooth",block:"center"})}}
+  if(e.target.classList.contains("reveal"))e.target.nextElementSibling.style.display="block";
+});
+$("#reset").onclick=async()=>{await fetch("/reset",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({session_id:session})});$("#chat").innerHTML="";add("bot",'<span class="sub">Conversation memory cleared.</span>');showSources([])};
+$("#vivaBtn").onclick=async()=>{const v=await (await fetch("/viva")).json();$("#vivaBox").innerHTML=`<div class="viva"><span class="sub">Viva · ${esc(v.topic)}</span><div><b>${esc(v.question)}</b></div><button class="reveal" type="button" style="margin-top:8px">Show answer</button><div class="ans">${esc(v.answer)}</div></div>`};
+(async()=>{
+  try{const h=await (await fetch("/health")).json();const s=$("#status");
+    s.textContent=h.mode==="groq"?`Live · ${h.model}`:"Offline mode · answers extracted from notes";if(h.mode!=="groq")s.classList.add("off");}catch{$("#status").textContent="server unreachable"}
+  const st=await (await fetch("/stats")).json();const d=st.dataset,m=st.metrics;
+  const rows=[["Documents",d.documents],["Raw words",d.raw_words],["Clean words",d.clean_words],["Noise lines removed",(d.headers_removed||0)+(d.timestamps_removed||0)+(d.fillers_removed||0)],["Duplicates removed",(d.exact_duplicates||0)+(d.near_duplicates||0)],["Chunks indexed",d.final_chunks],["Avg chunk words",d.avg_chunk_words]];
+  if(m.retrieval&&m.retrieval.hybrid_clean)rows.push(["Hit@3 (hybrid)",m.retrieval.hybrid_clean["hit@3"]]);
+  $("#stats").innerHTML=rows.map(r=>`<div class="stat"><span>${r[0]}</span><b>${r[1]??"-"}</b></div>`).join("");
+})();
+</script>
+</body>
+</html>
