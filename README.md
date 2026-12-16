@@ -24,7 +24,22 @@ OSTutorLLM aims to make this learning process more interactive, accessible, and 
 - Dedicated evaluation framework.
 
 ---
+## Application Screenshots
 
+### Main Interface
+The OSTutorLLM chat interface with configurable retrieval settings and conversational learning.
+
+![Main Interface](screenshots/main-interface.png)
+
+### API Documentation
+FastAPI Swagger documentation showcasing the backend endpoints.
+
+![API Documentation](screenshots/api-documentation.png)
+
+### RAG in Action
+A sample Operating Systems question demonstrating LLM-generated answers with retrieved academic context and source references.
+
+![RAG Demonstration](screenshots/rag-demonstration.png)
 **Built with Python, FastAPI, RAG and LLM technologies.**
 ## Tech Stack
 
