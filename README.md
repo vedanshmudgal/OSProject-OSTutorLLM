@@ -176,4 +176,8 @@ python preprocess.py
 The project also supports generating an evaluation report containing retrieval and LLM response metrics.
 
 After running the evaluation pipeline, the report can be regenerated using the report-generation script included in the repository.
+## System Architecture
+
+OSTutorLLM follows a Hybrid Retrieval-Augmented Generation (RAG) architecture to generate context-aware answers using curated Operating Systems learning materials.
+<img width="1008" height="2152" alt="image" src="https://github.com/user-attachments/assets/3bad49c2-efd1-475b-859e-6f94af780310" />
 
