@@ -1,40 +1,164 @@
-# OSTutorLLM
+# OSTutorLLM v2.0
 
-Operating Systems tutor chatbot: FastAPI backend, Groq API (Qwen 3.6 27B) and a RAG layer over OS course material.
+### An AI-Powered Operating Systems Learning Assistant
 
-## Setup
+OSTutorLLM is an intelligent learning assistant designed to help students understand Operating Systems concepts through Large Language Models (LLMs) and Retrieval-Augmented Generation (RAG).
 
-1. Install Python 3.10+.
-2. `pip install -r requirements.txt`
-3. Copy `.env.example` to `.env` and paste your Groq key (free key from console.groq.com).
-   Without a key the app still runs in **offline mode** (answers are extracted from the notes).
-4. Windows: double-click `run.bat`. Linux/Mac: `bash run.sh`.
-5. Open http://localhost:8000
+Instead of relying solely on an LLM's general knowledge, OSTutorLLM retrieves relevant information from curated academic materials to generate context-aware and course-focused responses.
 
-## Pipeline
+### Why OSTutorLLM?
 
-| Step | Command | Output |
-|---|---|---|
-| Preprocess dataset | `python preprocess.py` | `data/processed/chunks.jsonl`, `stats.json` |
-| Evaluate retrieval | `python evaluate.py` | `results/metrics.json`, charts |
-| Evaluate LLM answers (needs key) | `python evaluate.py --llm` | adds RAG vs no-RAG answer metrics |
-| Run app | `python -m uvicorn app:app --port 8000` | web UI + API |
-| API docs | http://localhost:8000/docs | Swagger UI |
+Understanding Operating Systems requires more than memorizing definitions. Students need explanations grounded in their academic material, along with the ability to ask follow-up questions and maintain conversational context.
 
-## Files
+OSTutorLLM aims to make this learning process more interactive, accessible, and intelligent.
 
-- `data/raw/` – source material by type (textbook notes, faculty PDF, transcript, viva, papers, lab, Linux)
-- `preprocess.py` – extraction, cleaning, section split, chunking, metadata, dedup
-- `retriever.py` – TF-IDF, BM25, Hybrid (reciprocal rank fusion), optional dense BGE
-- `tutor.py` – RAG + Groq call, conversation memory, off-topic guard, offline fallback
-- `app.py` – FastAPI endpoints `/ask /reset /retrieve /models /stats /viva /health`
-- `static/index.html` – chat UI with source panel
-- `evaluate.py`, `eval/questions.json` – 48 OS questions + 10 off-topic questions
+### Key Highlights
 
-## Adding your own material
+- Hybrid Retrieval-Augmented Generation (RAG).
+- TF-IDF and BM25-based document retrieval.
+- Reciprocal Rank Fusion for combining retrieval results.
+- Groq API integration with Qwen 3.6 27B.
+- Context-aware conversational memory.
+- Off-topic question detection.
+- Offline fallback functionality.
+- Dedicated evaluation framework.
 
-Drop `.pdf`, `.md` or `.txt` files into a folder under `data/raw/` and run `python preprocess.py`, then restart the server.
+---
 
-## Rebuilding the report
+**Built with Python, FastAPI, RAG and LLM technologies.**
+## Tech Stack
 
-After `python evaluate.py --llm`, run `npm install docx` once, then `node report/build_report.js` to regenerate `report/OSTutorLLM_Report.docx` with the new numbers (the LLM answer table is added automatically).
+| Component | Technology |
+|---|---|
+| Programming Language | Python |
+| Backend Framework | FastAPI |
+| LLM Provider | Groq |
+| Language Model | Qwen 3.6 27B |
+| Retrieval Methods | TF-IDF, BM25 |
+| Hybrid Ranking | Reciprocal Rank Fusion (RRF) |
+| Dense Retrieval | BGE (Optional) |
+| Architecture | Retrieval-Augmented Generation (RAG) |
+
+## Core Functionalities
+
+### 1. Hybrid Retrieval Pipeline
+Combines multiple retrieval techniques to identify relevant information from Operating Systems learning materials.
+
+### 2. Context-Aware Responses
+Maintains conversation history to support follow-up questions and more coherent interactions.
+
+### 3. Source-Grounded Learning
+Uses retrieved academic content to provide answers relevant to the learning material.
+
+### 4. Off-Topic Detection
+Identifies questions outside the intended Operating Systems domain.
+
+### 5. Offline Fallback
+Supports answering using locally available academic material without depending entirely on external LLM services.
+
+### 6. Evaluation Framework
+Includes dedicated evaluation datasets to assess retrieval performance and response quality.
+
+---
+
+## System Architecture
+
+OSTutorLLM follows a Retrieval-Augmented Generation workflow:
+
+1. **User Query:** The student submits an Operating Systems question.
+2. **Query Processing:** The question is processed for information retrieval.
+3. **Document Retrieval:** TF-IDF and BM25 retrieve relevant chunks from the academic knowledge base.
+4. **Hybrid Ranking:** Reciprocal Rank Fusion combines and ranks retrieval results.
+5. **Context Construction:** Relevant retrieved information and conversation history are prepared.
+6. **LLM Generation:** The Groq API connects to Qwen 3.6 27B to generate a contextual response.
+7. **Response Delivery:** The generated answer is returned to the user through the application.
+
+## Evaluation
+
+The project includes a dedicated evaluation framework with:
+
+- 48 Operating Systems evaluation questions.
+- 10 off-topic questions.
+- Retrieval performance evaluation.
+- RAG versus non-RAG response evaluation.
+
+## Running the Project
+
+### Prerequisites
+- Python installed.
+- Required Python dependencies.
+- Groq API key for LLM-powered responses.
+
+### Setup
+
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/vedanshmudgal/OSProject-OSTutorLLM.git
+```
+
+**2. Navigate to the project directory**
+
+```bash
+cd OSProject-OSTutorLLM
+```
+
+**3. Install dependencies**
+
+```bash
+pip install -r requirements.txt
+```
+
+**4. Configure environment variables**
+
+Create your `.env` file using the provided `.env.example` and configure your Groq API key.
+
+**5. Start the application**
+
+```bash
+run.bat
+```
+
+**6. Access the application**
+
+Open `http://localhost:8000` in your browser.
+
+## Future Improvements
+
+- Enhanced retrieval accuracy.
+- Expanded academic knowledge base.
+- More comprehensive evaluation.
+- Additional interactive learning features.
+
+---
+
+## Author
+
+**Vedansh Mudgal**
+
+B.Tech Computer Science and Engineering
+
+GitHub: [@vedanshmudgal](https://github.com/vedanshmudgal)
+
+---
+
+*An academic project exploring the practical integration of Large Language Models, Retrieval-Augmented Generation and backend development.*
+## Customizing the Knowledge Base
+
+OSTutorLLM supports adding custom academic learning materials.
+
+1. Place PDF, Markdown or TXT files inside the appropriate folder under `data/raw/`.
+2. Run the preprocessing pipeline:
+
+```bash
+python preprocess.py
+```
+
+3. Restart the application to use the updated knowledge base.
+
+## Evaluation Report
+
+The project also supports generating an evaluation report containing retrieval and LLM response metrics.
+
+After running the evaluation pipeline, the report can be regenerated using the report-generation script included in the repository.
+
